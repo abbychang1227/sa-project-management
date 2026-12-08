@@ -363,6 +363,23 @@ function getWeekDates(weekNumber) {
 // 尚未儲存、但已經在畫面上填寫過的週次
 // 例如 W35 填了一些 → 切 W36 → W35 的內容會暫存在這裡
 const weekDrafts = ref({})
+const initialFormState = ref('')
+
+function getFormState() {
+  return JSON.stringify({
+    form: form.value,
+    weekDrafts: weekDrafts.value,
+  })
+}
+
+const hasUnsavedChanges = computed(() =>
+  Boolean(initialFormState.value) &&
+  getFormState() !== initialFormState.value
+)
+
+function captureInitialFormState() {
+  initialFormState.value = getFormState()
+}
 
 
 // ============================================================
@@ -610,6 +627,8 @@ if (report) {
   previousWeek.value =
     initialWeek
 
+  captureInitialFormState()
+
   return
 }
 
@@ -622,6 +641,8 @@ form.value =
   createEmptyWeekForm(
     initialWeek
   )
+
+captureInitialFormState()
 }
 
 // ============================================================
@@ -852,6 +873,13 @@ function save() {
 // ============================================================
 
 function close() {
+  if (
+    hasUnsavedChanges.value &&
+    !window.confirm('有尚未儲存的內容，確定放棄並關閉嗎？')
+  ) {
+    return
+  }
+
   emit('close')
 }
 </script>
@@ -863,7 +891,6 @@ function close() {
     <div
       v-if="visible"
       class="modal-mask"
-      @click.self="close"
     >
 
       <section class="modal">

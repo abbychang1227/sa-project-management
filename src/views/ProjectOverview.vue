@@ -111,6 +111,21 @@ const filteredProjects = computed(() =>
   })
 )
 
+const projectStatusOrder = {
+  '開發中': 0,
+  '驗收中': 1,
+  '提案中': 2,
+  '維運中': 3,
+  '暫緩': 4,
+}
+
+const sortedProjects = computed(() =>
+  [...filteredProjects.value].sort((a, b) =>
+    (projectStatusOrder[a.status] ?? Object.keys(projectStatusOrder).length) -
+    (projectStatusOrder[b.status] ?? Object.keys(projectStatusOrder).length)
+  )
+)
+
 
 // ============================================================
 // 找最新週報
@@ -425,7 +440,7 @@ defineExpose({
     ========================== -->
 
     <ProjectTable
-  :projects="filteredProjects"
+  :projects="sortedProjects"
   :reports="reports"
   :tasks="tasks"
   :get-todo="getTodo"

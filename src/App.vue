@@ -1,7 +1,7 @@
 <script setup>
 
 
-import { computed, ref, onMounted } from 'vue';
+import { computed, ref, onMounted, nextTick } from 'vue';
 import { supabase } from './lib/supabase';
 import * as XLSX from 'xlsx-js-style';
 
@@ -228,6 +228,8 @@ const projectDetailRef = ref(null);
 
 const currentPage = ref('overview');
 const selectedProjectId = ref(null);
+const overviewScrollPosition = ref(0);
+const restoreOverviewScroll = ref(false);
 
 
 
@@ -294,14 +296,34 @@ const overviewProjects = computed(() => {
 // ============================================================
 
 function navigate(page) {
+  const shouldRestoreOverviewScroll =
+    page === 'overview' &&
+    currentPage.value === 'project' &&
+    restoreOverviewScroll.value;
+
   currentPage.value = page;
 
   if (page !== 'project') {
     selectedProjectId.value = null;
   }
+
+  if (shouldRestoreOverviewScroll) {
+    nextTick(() => {
+      window.scrollTo(0, overviewScrollPosition.value);
+    });
+  } else if (page !== 'overview') {
+    restoreOverviewScroll.value = false;
+  }
 }
 
 function openProject(project) {
+  if (currentPage.value === 'overview') {
+    overviewScrollPosition.value = window.scrollY;
+    restoreOverviewScroll.value = true;
+  } else {
+    restoreOverviewScroll.value = false;
+  }
+
   // 如果這個專案是從 Supabase 取得、
   // 但 App.vue 目前的 projects 裡沒有，
   // 就先加入目前專案資料。
@@ -336,6 +358,9 @@ function openProject(project) {
 
   selectedProjectId.value = project.id;
   currentPage.value = 'project';
+  nextTick(() => {
+    window.scrollTo(0, 0);
+  });
 }
 
 function openGanttTask(task) {
@@ -352,8 +377,12 @@ function openGanttTask(task) {
   }
 
   // 先切到該專案
+  restoreOverviewScroll.value = false;
   selectedProjectId.value = project.id;
   currentPage.value = 'project';
+  nextTick(() => {
+    window.scrollTo(0, 0);
+  });
 
   // 等 ProjectDetail 顯示後，再開啟甘特詳細 Modal
   setTimeout(() => {
