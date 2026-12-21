@@ -137,4 +137,40 @@ const emit = defineEmits(['navigate']);
   font-size: 14px;
   color: #dce8e7;
 }
+
+@media (max-width: 760px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    min-height: 0;
+    z-index: 900;
+  }
+
+  .brand,
+  .nav-section {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    padding: 5px 8px calc(5px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
+  }
+
+  .nav-item {
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    margin: 0;
+    padding: 8px 4px;
+    font-size: 12px;
+    line-height: 1.25;
+    text-align: center;
+  }
+}
 </style>

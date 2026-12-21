@@ -3742,6 +3742,8 @@ defineExpose({
   .main {
     margin-left: 0;
     width: 100%;
+    padding-bottom: calc(72px + env(safe-area-inset-bottom));
+    box-sizing: border-box;
   }
 }
 </style>

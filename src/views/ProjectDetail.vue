@@ -1845,4 +1845,91 @@ function workHasTask(work, taskId) {
 
   cursor: not-allowed;
 }
+
+@media (max-width: 760px) {
+  .content {
+    padding: 20px 14px 30px;
+  }
+
+  .head-card {
+    padding: 18px;
+  }
+
+  .head-card h2 {
+    font-size: 25px;
+    overflow-wrap: anywhere;
+  }
+
+  .head-actions {
+    width: 100%;
+  }
+
+  .head-actions button {
+    flex: 1;
+  }
+
+  .tabs {
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tabs-left {
+    display: flex;
+    width: 100%;
+  }
+
+  .tabs-left button {
+    flex: 1;
+    min-width: 0;
+    padding: 12px 6px;
+    font-size: 15px;
+  }
+
+  .tabs > .add-weekly {
+    width: 100%;
+  }
+
+  .report-block,
+  .links-page {
+    padding: 16px;
+  }
+
+  .weekly-head {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .weekly-head-actions {
+    width: 100%;
+    align-items: center;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .link-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .link-actions {
+    width: 100%;
+  }
+
+  .link-actions a,
+  .link-actions button {
+    flex: 1;
+    text-align: center;
+  }
+
+  .template-modal-actions {
+    flex-wrap: wrap;
+  }
+
+  .template-modal-actions button {
+    flex: 1;
+    min-width: 0;
+  }
+}
 </style>

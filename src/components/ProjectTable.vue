@@ -1274,4 +1274,28 @@ td {
 .link-actions button.delete:hover {
   background: #fff1f1;
 }
+
+@media (max-width: 760px) {
+  .table-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+  }
+
+  .table-wrapper {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-inline: contain;
+  }
+
+  .notes-modal,
+  .gantt-relation-modal {
+    width: 100%;
+    max-height: calc(100vh - 32px);
+    padding: 18px;
+    box-sizing: border-box;
+  }
+}
 </style>

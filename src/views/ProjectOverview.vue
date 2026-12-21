@@ -572,4 +572,26 @@ defineExpose({
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
   transform: translateY(-1px);
 }
+
+@media (max-width: 760px) {
+  .page {
+    padding: 22px 14px 30px;
+  }
+
+  .page-intro {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .intro-actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .intro-actions .btn {
+    width: 100%;
+  }
+}
 </style>

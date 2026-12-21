@@ -127,4 +127,20 @@ const emit = defineEmits(['export', 'add'])
 .btn-secondary:hover {
   background: var(--pm-accent-soft);
 }
+
+@media (max-width: 760px) {
+  .header {
+    min-height: 0;
+    padding: 12px 16px;
+  }
+
+  .header-actions {
+    width: 100%;
+  }
+
+  .header-actions .btn {
+    flex: 1;
+    min-width: 0;
+  }
+}
 </style>
