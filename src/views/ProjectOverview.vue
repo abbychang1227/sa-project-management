@@ -170,62 +170,23 @@ function getLatestReport(project) {
 }
 
 function getLatestReportField(project, field) {
-  const list = props.reports
-    .filter(
-      report =>
-        String(report.projectId) ===
-        String(project.id)
-    )
-    .sort((a, b) => {
-      const aWeek =
-        Number(
-          String(a.week || '')
-            .replace(/\D/g, '')
-        ) || 0
+  const report = getLatestReport(project)
 
-      const bWeek =
-        Number(
-          String(b.week || '')
-            .replace(/\D/g, '')
-        ) || 0
-
-      if (aWeek !== bWeek) {
-        return bWeek - aWeek
-      }
-
-      return (
-        Number(b.id || 0) -
-        Number(a.id || 0)
-      )
-    })
-
-  for (const report of list) {
-    const value = String(
-      report?.[field] || ''
-    ).trim()
-
-    if (value) {
-      return value
-    }
-  }
-
-  return ''
+  return report
+    ? String(report[field] ?? '')
+    : null
 }
 
 function getTodo(project) {
-  return (
-    getLatestReportField(project, 'todo') ||
-    project.todo ||
-    ''
-  )
+  const value = getLatestReportField(project, 'todo')
+
+  return value === null ? project.todo || '' : value
 }
 
 function getNotes(project) {
-  return (
-    getLatestReportField(project, 'notes') ||
-    project.notes ||
-    ''
-  )
+  const value = getLatestReportField(project, 'notes')
+
+  return value === null ? project.notes || '' : value
 }
 // ============================================================
 // 工作事項

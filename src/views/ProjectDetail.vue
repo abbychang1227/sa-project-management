@@ -258,8 +258,8 @@ function openWeekly() {
 
   thisWeekWorks: [createWorkItem(), createWorkItem(), createWorkItem()],
 
-  todo: '',
-  notes: '',
+  todo: props.project.todo || '',
+  notes: props.project.notes || '',
 };
 
   weeklyModal.value = true;

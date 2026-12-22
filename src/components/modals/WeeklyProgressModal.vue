@@ -472,6 +472,43 @@ function findReportByWeek(selectedWeek) {
 
 }
 
+function getLatestSavedField(field) {
+  const reports = props.reports
+    .filter(report =>
+      String(report.projectId) === String(props.form.projectId)
+    )
+    .sort((a, b) => {
+      const aWeek = Number(String(a.week || '').replace(/\D/g, '')) || 0
+      const bWeek = Number(String(b.week || '').replace(/\D/g, '')) || 0
+
+      if (aWeek !== bWeek) {
+        return bWeek - aWeek
+      }
+
+      return Number(b.id || 0) - Number(a.id || 0)
+    })
+
+  for (const report of reports) {
+    const value = String(report?.[field] || '').trim()
+
+    if (value) {
+      return value
+    }
+  }
+
+  return ''
+}
+
+function createWeekFormWithCarryForward(selectedWeek) {
+  const newForm = createEmptyWeekForm(selectedWeek)
+
+  return {
+    ...newForm,
+    todo: getLatestSavedField('todo') || props.form.todo || '',
+    notes: getLatestSavedField('notes') || props.form.notes || '',
+  }
+}
+
 
 // ============================================================
 // 切換週次
@@ -558,7 +595,7 @@ if (report) {
 // ----------------------------------------------------------
 
 form.value =
-  createEmptyWeekForm(
+  createWeekFormWithCarryForward(
     selectedWeek
   )
 
@@ -638,7 +675,7 @@ if (report) {
 // ----------------------------------------------------------
 
 form.value =
-  createEmptyWeekForm(
+  createWeekFormWithCarryForward(
     initialWeek
   )
 
