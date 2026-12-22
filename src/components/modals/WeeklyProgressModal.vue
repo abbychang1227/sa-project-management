@@ -770,6 +770,13 @@ function cleanWorks(works = []) {
             work.description
           ).trim(),
 
+        taskId:
+          Number.isFinite(
+            numericTaskId
+          )
+            ? numericTaskId
+            : null,
+
         taskIds:
           Number.isFinite(
             numericTaskId

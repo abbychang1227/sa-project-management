@@ -11,23 +11,28 @@ const months = computed(() => {
     return [];
   }
 
-  const dates = props.tasks
-    .flatMap(task => [
-      new Date(task.start),
-      new Date(task.end),
-    ])
+  const startDates = props.tasks
+    .map(task => new Date(task.start))
     .filter(date => !isNaN(date.getTime()));
 
-  if (!dates.length) {
+  const endDates = props.tasks
+    .map(task => new Date(task.end))
+    .filter(date => !isNaN(date.getTime()));
+
+  const allDates = [...startDates, ...endDates];
+
+  if (!allDates.length) {
     return [];
   }
 
+  const firstDates = startDates.length ? startDates : allDates;
+
   const minDate = new Date(
-    Math.min(...dates.map(date => date.getTime()))
+    Math.min(...firstDates.map(date => date.getTime()))
   );
 
   const maxDate = new Date(
-    Math.max(...dates.map(date => date.getTime()))
+    Math.max(...allDates.map(date => date.getTime()))
   );
 
   // 從最早任務的月份開始
@@ -279,6 +284,10 @@ function taskStyle(task) {
 /* 左側「工作項目」 */
 
 .timeline-label {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+
   width: 310px;
 
   box-sizing: border-box;
@@ -292,6 +301,9 @@ function taskStyle(task) {
 
   color:
     var(--pm-text);
+
+  background:
+    var(--pm-soft);
 
   border-right:
     2px solid #c8d6d4;
@@ -423,12 +435,20 @@ function taskStyle(task) {
     #f7faf9;
 }
 
+.gantt-row:hover .task-name {
+  background: #f7faf9;
+}
+
 
 /* ==========================================================
    左側工作名稱
 ========================================================== */
 
 .task-name {
+  position: sticky;
+  left: 0;
+  z-index: 3;
+
   width: 310px;
 
   box-sizing: border-box;
@@ -441,6 +461,8 @@ function taskStyle(task) {
   flex-direction: column;
 
   gap: 4px;
+
+  background: #fff;
 
   border-right:
     2px solid #c8d6d4;

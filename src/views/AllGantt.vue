@@ -38,6 +38,21 @@ const filteredProjects = computed(() => {
   );
 });
 
+const projectStatusOrder = {
+  '開發中': 0,
+  '驗收中': 1,
+  '提案中': 2,
+  '維運中': 3,
+  '暫緩': 4,
+};
+
+const sortedProjects = computed(() =>
+  [...filteredProjects.value].sort((a, b) =>
+    (projectStatusOrder[a.status] ?? Object.keys(projectStatusOrder).length) -
+    (projectStatusOrder[b.status] ?? Object.keys(projectStatusOrder).length)
+  )
+);
+
 // ============================================================
 // 甘特項目詳細 Modal
 // ============================================================
@@ -183,9 +198,9 @@ function exportGantt() {
          專案甘特
     ======================================================= -->
 
-    <div v-if="filteredProjects.length" class="project-list">
+    <div v-if="sortedProjects.length" class="project-list">
       <div
-        v-for="project in filteredProjects"
+        v-for="project in sortedProjects"
         :key="project.id"
         class="project-block"
       >
